@@ -3,7 +3,7 @@
     $totalGanadoCalculado = round((float) $factura->animales->sum('precioGanadoTotal'), 2);
     $totalKg = (float) $factura->animales->sum('pesoActual');
     $costosExtra = $factura->costosAdicionales();
-    $plural = fn ($cat) => $cat . (str_ends_with($cat, 'o') || str_ends_with($cat, 'a') ? 's' : 'es');
+    $plural = fn ($cat) => $cat . (preg_match('/[aeiou]$/i', $cat) ? 's' : 'es');
 @endphp
 <x-app-layout>
 <div class="mx-auto my-6 max-w-5xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
