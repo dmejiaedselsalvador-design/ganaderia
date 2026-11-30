@@ -18,10 +18,10 @@
                 </a>
 
                 <div class="flex items-center gap-2">
-                    <button onclick="window.print()"
+                    <a href="{{ route('ventas.pdf', $venta->id) }}" target="_blank" rel="noopener"
                             class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-xs">
-                        <i class="fa-solid fa-print"></i> Imprimir Liquidación
-                    </button>
+                        <i class="fa-solid fa-file-pdf"></i> Imprimir liquidación de venta
+                    </a>
                     <a href="{{ route('ventas.create') }}"
                        class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-xs">
                         <i class="fa-solid fa-plus"></i> Nueva Venta
@@ -44,7 +44,7 @@
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 uppercase tracking-widest font-mono">
-                            Comprobante Oficial de Salida y Liquidación de Ganado
+                            Liquidación de venta de ganado
                         </p>
                     </div>
 

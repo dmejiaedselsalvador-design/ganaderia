@@ -14,5 +14,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/', [VentaGanadoController::class, 'index'])->name('index');
     Route::get('/crear', [VentaGanadoController::class, 'create'])->name('create');
     Route::post('/store', [VentaGanadoController::class, 'store'])->name('store');
+    Route::get('/{id}/pdf', [VentaGanadoController::class, 'pdf'])->name('pdf');
     Route::get('/{id}', [VentaGanadoController::class, 'show'])->name('show');
 });

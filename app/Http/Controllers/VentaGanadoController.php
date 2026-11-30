@@ -103,4 +103,13 @@ class VentaGanadoController extends Controller
 
         return view('ventas.show', compact('venta'));
     }
+
+    /** PDF de la liquidación de venta (mismo diseño que la liquidación de compra). */
+    public function pdf(int $id): \Symfony\Component\HttpFoundation\Response
+    {
+        $venta = VentaGanado::with(['detalles', 'usuario', 'abonos', 'cliente'])->findOrFail($id);
+
+        return \App\Support\DocumentoPdf::crear('reportes.liquidacionVenta', compact('venta'))
+            ->stream('liquidacion-venta-' . $venta->folio_venta . '.pdf');
+    }
 }
